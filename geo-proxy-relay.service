@@ -9,6 +9,8 @@ WorkingDirectory=/opt/geo-proxy-relay
 EnvironmentFile=/opt/geo-proxy-relay/.env
 ExecStart=/usr/bin/docker compose up
 ExecStop=/usr/bin/docker compose down
+# Docker already keeps container logs; don't copy them to journald/syslog too
+StandardOutput=null
 Restart=always
 RestartSec=5
 
